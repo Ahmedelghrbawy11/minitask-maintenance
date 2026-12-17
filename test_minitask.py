@@ -5,7 +5,7 @@ Tests are independent: every test builds its own state, so they can run in any o
 """
 import pytest
 
-from minitask import add_task, count_tasks, remove_task
+from minitask import add_task, count_tasks, remove_task, search_tasks
 
 
 @pytest.fixture
@@ -140,3 +140,10 @@ def test_remove_existing_task_keeps_other_tasks(sample_tasks):  # REQ-04
     # Related existing behaviour: a fix for "missing" must not break "existing".
     assert remove_task(sample_tasks, "Practice") is True
     assert sample_tasks == ["Read", "Review"]
+
+
+# =====================================================================
+# WEEK 8 - search_tasks (Issue #1)
+# =====================================================================
+def test_search_tasks_finds_matching_titles(sample_tasks):  # REQ-07
+    assert search_tasks(sample_tasks, "re") == ["Read", "Review"]

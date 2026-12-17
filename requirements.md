@@ -10,6 +10,7 @@ Tests refer to these IDs (`# REQ-xx` comments), so every test can be traced back
 | REQ-04 | `remove_task` | An existing title is removed and the function returns `True`. | Week 3 |
 | REQ-05 | `remove_task` | A title that is not in the list (including an empty list) returns `False` and leaves the list unchanged. | Week 7 |
 | REQ-06 | `remove_task` | If a title appears more than once, only the first occurrence is removed. | Week 6 (assumption) |
+| REQ-07 | `search_tasks` | Returns the titles that contain the keyword, case-insensitively and in the original order. The keyword is trimmed; a blank keyword raises `ValueError("Search keyword cannot be empty")`; no match returns `[]`; the input list is never modified. | Week 8 (Issue #1) |
 
 ## Open product questions (do not test until confirmed)
 

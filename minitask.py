@@ -22,6 +22,11 @@ def remove_task(tasks, title):
     return True
 
 
+def search_tasks(tasks, keyword):
+    """Return the titles that contain keyword (case-insensitive)."""
+    return [title for title in tasks if keyword.lower() in title.lower()]
+
+
 if __name__ == "__main__":
     tasks = []
     add_task(tasks, "Read chapter 1")
