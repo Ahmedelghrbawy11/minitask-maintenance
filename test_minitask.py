@@ -5,7 +5,7 @@ Tests are independent: every test builds its own state, so they can run in any o
 """
 import pytest
 
-from minitask import add_task, count_tasks, remove_task
+from minitask import add_task, count_tasks, remove_task, search_tasks
 
 
 @pytest.fixture
@@ -140,3 +140,35 @@ def test_remove_existing_task_keeps_other_tasks(sample_tasks):  # REQ-04
     # Related existing behaviour: a fix for "missing" must not break "existing".
     assert remove_task(sample_tasks, "Practice") is True
     assert sample_tasks == ["Read", "Review"]
+
+
+# =====================================================================
+# WEEK 8 - search_tasks (Issue #1)
+# =====================================================================
+def test_search_tasks_finds_matching_titles(sample_tasks):  # REQ-07
+    assert search_tasks(sample_tasks, "re") == ["Read", "Review"]
+
+
+def test_search_tasks_is_case_insensitive():  # REQ-07
+    tasks = ["Read chapter 1", "READ notes", "Practice"]
+    assert search_tasks(tasks, "rEaD") == ["Read chapter 1", "READ notes"]
+
+
+def test_search_tasks_ignores_outer_spaces_in_keyword(sample_tasks):  # REQ-07
+    assert search_tasks(sample_tasks, "  read ") == ["Read"]
+
+
+@pytest.mark.parametrize("keyword", ["", " ", "   ", "\t"])
+def test_search_tasks_rejects_blank_keyword(sample_tasks, keyword):  # REQ-07
+    with pytest.raises(ValueError, match="cannot be empty"):
+        search_tasks(sample_tasks, keyword)
+
+
+def test_search_tasks_returns_empty_list_when_nothing_matches(sample_tasks):  # REQ-07
+    assert search_tasks(sample_tasks, "zzz") == []
+
+
+def test_search_tasks_does_not_modify_the_original_list(sample_tasks):  # REQ-07
+    result = search_tasks(sample_tasks, "re")
+    result.append("Extra")                                   # change the result ...
+    assert sample_tasks == ["Read", "Practice", "Review"]    # ... the input must stay intact
