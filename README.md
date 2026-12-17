@@ -61,3 +61,6 @@ Explore the history: `git log --oneline --graph --decorate`.
 - `count_tasks` is introduced on a branch in Week 4 (the lab asks for that), so the very first commit is a smaller
   starting point than the Week 1 starter.
 - The CI workflow (`.github/workflows/tests.yml`) has not been run on GitHub.
+
+## Author
+Ahmedelghrbawy11 (ahmedelghrbawy11120051@gmail.com), Software Maintenance and Evolution course project.
