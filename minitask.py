@@ -11,6 +11,13 @@ def add_task(tasks, title):
     return tasks
 
 
+def remove_task(tasks, title):
+    if title not in tasks:
+        return False
+    tasks.remove(title)
+    return True
+
+
 if __name__ == "__main__":
     tasks = []
     add_task(tasks, "Read chapter 1")
