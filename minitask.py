@@ -25,7 +25,7 @@ def remove_task(tasks, title):
 if __name__ == "__main__":
     tasks = []
     add_task(tasks, "Read chapter 1")
-    message = "Added"
+    message = "Task added"
     print(message)
     print(tasks)
     print("Task count:", count_tasks(tasks))
