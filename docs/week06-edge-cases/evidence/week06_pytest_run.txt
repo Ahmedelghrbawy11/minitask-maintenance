@@ -1,0 +1,48 @@
+$ python -m pytest -v 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: MiniTask
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 23 items
+
+test_minitask.py::test_add_task_stores_title PASSED                      [  4%]
+test_minitask.py::test_count_tasks_returns_number_of_tasks PASSED        [  8%]
+test_minitask.py::test_remove_existing_task_returns_true PASSED          [ 13%]
+test_minitask.py::test_count_tasks_three_tasks PASSED                    [ 17%]
+test_minitask.py::test_add_task_trims_outer_spaces PASSED                [ 21%]
+test_minitask.py::test_add_task_normalizes_title[Read-Read] PASSED       [ 26%]
+test_minitask.py::test_add_task_normalizes_title[ Practice -Practice] PASSED [ 30%]
+test_minitask.py::test_add_task_normalizes_title[Submit project-Submit project] PASSED [ 34%]
+test_minitask.py::test_add_task_normalizes_title[Read  chapter 1-Read  chapter 1] PASSED [ 39%]
+test_minitask.py::test_add_task_normalizes_title[\tReview\n-Review] PASSED [ 43%]
+test_minitask.py::test_count_tasks_empty_list PASSED                     [ 47%]
+test_minitask.py::test_count_tasks_one_task PASSED                       [ 52%]
+test_minitask.py::test_count_tasks_counts_duplicate_titles PASSED        [ 56%]
+test_minitask.py::test_remove_task_with_duplicates_removes_only_first_match PASSED [ 60%]
+test_minitask.py::test_add_task_rejects_empty_title PASSED               [ 65%]
+test_minitask.py::test_add_task_rejects_spaces_only_title PASSED         [ 69%]
+test_minitask.py::test_add_task_rejects_any_blank_title[] PASSED         [ 73%]
+test_minitask.py::test_add_task_rejects_any_blank_title[ ] PASSED        [ 78%]
+test_minitask.py::test_add_task_rejects_any_blank_title[     ] PASSED    [ 82%]
+test_minitask.py::test_add_task_rejects_any_blank_title[\t] PASSED       [ 86%]
+test_minitask.py::test_add_task_rejects_any_blank_title[\n  ] PASSED     [ 91%]
+test_minitask.py::test_fixture_list_can_be_modified_safely PASSED        [ 95%]
+test_minitask.py::test_fixture_list_is_fresh_for_each_test PASSED        [100%]
+
+============================== 23 passed in 0.03s ==============================
+
+# Independence: run two tests in REVERSE order - both still pass
+$ python -m pytest -v test_minitask.py::test_fixture_list_is_fresh_for_each_test test_minitask.py::test_fixture_list_can_be_modified_safely 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: MiniTask
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 2 items
+
+test_minitask.py::test_fixture_list_is_fresh_for_each_test PASSED        [ 50%]
+test_minitask.py::test_fixture_list_can_be_modified_safely PASSED        [100%]
+
+============================== 2 passed in 0.01s ===============================
+
