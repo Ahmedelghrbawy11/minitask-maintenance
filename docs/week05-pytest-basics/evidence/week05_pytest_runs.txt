@@ -1,0 +1,53 @@
+$ python -m pytest --version 
+pytest 9.1.1
+
+$ python -m pytest -v 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: MiniTask
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 6 items
+
+test_minitask.py::test_add_task_stores_title PASSED                      [ 16%]
+test_minitask.py::test_count_tasks_returns_number_of_tasks PASSED        [ 33%]
+test_minitask.py::test_remove_existing_task_returns_true PASSED          [ 50%]
+test_minitask.py::test_count_tasks_empty_list PASSED                     [ 66%]
+test_minitask.py::test_count_tasks_one_task PASSED                       [ 83%]
+test_minitask.py::test_count_tasks_three_tasks PASSED                    [100%]
+
+============================== 6 passed in 0.02s ===============================
+
+$ python -m pytest 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: MiniTask
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 6 items
+
+test_minitask.py ......                                                  [100%]
+
+============================== 6 passed in 0.01s ===============================
+
+$ python -m pytest test_minitask.py 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: MiniTask
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 6 items
+
+test_minitask.py ......                                                  [100%]
+
+============================== 6 passed in 0.01s ===============================
+
+$ python -m pytest -x 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: MiniTask
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collected 6 items
+
+test_minitask.py ......                                                  [100%]
+
+============================== 6 passed in 0.01s ===============================
+

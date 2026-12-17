@@ -1,0 +1,62 @@
+# . = pass, F = failed assertion, E = error in setup/fixture
+$ python -m pytest -q -p no:cacheprovider 
+.FE.                                                                     [100%]
+==================================== ERRORS ====================================
+____________________ ERROR at setup of test_error_in_setup _____________________
+
+    @pytest.fixture
+    def broken_setup():
+>       raise RuntimeError("setup crashed before the test body ran")
+E       RuntimeError: setup crashed before the test body ran
+
+test_outcomes_demo.py:11: RuntimeError
+=================================== FAILURES ===================================
+___________________________ test_fails_on_assertion ____________________________
+
+    def test_fails_on_assertion():
+>       assert 1 + 1 == 3          # AssertionError -> F
+        ^^^^^^^^^^^^^^^^^
+E       assert (1 + 1) == 3
+
+test_outcomes_demo.py:7: AssertionError
+=========================== short test summary info ============================
+FAILED test_outcomes_demo.py::test_fails_on_assertion - assert (1 + 1) == 3
+ERROR test_outcomes_demo.py::test_error_in_setup - RuntimeError: setup crashe...
+1 failed, 2 passed, 1 error in 0.01s
+
+# Verbose report explains the failing assertion and where it happened
+$ python -m pytest -v -p no:cacheprovider 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: <demo-folder>
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 4 items
+
+test_outcomes_demo.py::test_passes PASSED                                [ 25%]
+test_outcomes_demo.py::test_fails_on_assertion FAILED                    [ 50%]
+test_outcomes_demo.py::test_error_in_setup ERROR                         [ 75%]
+test_outcomes_demo.py::test_no_assert_proves_nothing PASSED              [100%]
+
+==================================== ERRORS ====================================
+____________________ ERROR at setup of test_error_in_setup _____________________
+
+    @pytest.fixture
+    def broken_setup():
+>       raise RuntimeError("setup crashed before the test body ran")
+E       RuntimeError: setup crashed before the test body ran
+
+test_outcomes_demo.py:11: RuntimeError
+=================================== FAILURES ===================================
+___________________________ test_fails_on_assertion ____________________________
+
+    def test_fails_on_assertion():
+>       assert 1 + 1 == 3          # AssertionError -> F
+        ^^^^^^^^^^^^^^^^^
+E       assert (1 + 1) == 3
+
+test_outcomes_demo.py:7: AssertionError
+=========================== short test summary info ============================
+FAILED test_outcomes_demo.py::test_fails_on_assertion - assert (1 + 1) == 3
+ERROR test_outcomes_demo.py::test_error_in_setup - RuntimeError: setup crashe...
+===================== 1 failed, 2 passed, 1 error in 0.02s =====================
+
