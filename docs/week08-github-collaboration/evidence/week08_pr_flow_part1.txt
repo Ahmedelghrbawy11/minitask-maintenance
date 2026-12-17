@@ -1,0 +1,27 @@
+$ git switch -c feature/search-tasks 
+Switched to a new branch 'feature/search-tasks'
+
+$ python -m pytest -q 
+...........................                                              [100%]
+27 passed in 0.02s
+
+$ git add minitask.py test_minitask.py requirements.md 
+
+$ git commit -m Add\ search_tasks\ to\ find\ tasks\ by\ keyword 
+[feature/search-tasks 75f33a3] Add search_tasks to find tasks by keyword
+ 3 files changed, 14 insertions(+), 1 deletion(-)
+
+$ git push -u origin feature/search-tasks 
+To <REMOTE>/minitask-maintenance.git
+ * [new branch]      feature/search-tasks -> feature/search-tasks
+branch 'feature/search-tasks' set up to track 'origin/feature/search-tasks'.
+
+$ git log --oneline --graph --decorate -4 
+* 75f33a3 (HEAD -> feature/search-tasks, origin/feature/search-tasks) Add search_tasks to find tasks by keyword
+*   1d3b10a (origin/main, main) Merge branch 'chore/github-collaboration-files'
+|\  
+| * 14e435f Add issue templates, PR template and a test workflow
+|/  
+*   06d2bbc Merge branch 'test/regression-remove-missing'
+|\  
+

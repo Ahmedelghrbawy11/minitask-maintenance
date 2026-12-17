@@ -1,0 +1,18 @@
+# NOTE: no GitHub account is used here. A local bare repository plays the role of GitHub,
+# so the commands are exactly the real ones - only the URL differs (see docs/week08 for the real URL form).
+$ git remote add origin <REMOTE>/minitask-maintenance.git 
+
+$ git branch -M main 
+
+$ git push -u origin main 
+To <REMOTE>/minitask-maintenance.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git branch -vv 
+* main 1d3b10a [origin/main] Merge branch 'chore/github-collaboration-files'
+
+$ git remote -v 
+origin	<REMOTE>/minitask-maintenance.git (fetch)
+origin	<REMOTE>/minitask-maintenance.git (push)
+

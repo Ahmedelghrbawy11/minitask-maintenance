@@ -1,0 +1,68 @@
+# Review comments #1 (correctness) and #2 (testing) turned into tests FIRST - they should fail on the first version
+$ python -m pytest -q 
+............................FFFFF..                                      [100%]
+=================================== FAILURES ===================================
+______________ test_search_tasks_ignores_outer_spaces_in_keyword _______________
+
+sample_tasks = ['Read', 'Practice', 'Review']
+
+    def test_search_tasks_ignores_outer_spaces_in_keyword(sample_tasks):  # REQ-07
+>       assert search_tasks(sample_tasks, "  read ") == ["Read"]
+E       AssertionError: assert [] == ['Read']
+E         
+E         Right contains one more item: 'Read'
+E         Use -v to get more diff
+
+test_minitask.py:158: AssertionError
+__________________ test_search_tasks_rejects_blank_keyword[] ___________________
+
+sample_tasks = ['Read', 'Practice', 'Review'], keyword = ''
+
+    @pytest.mark.parametrize("keyword", ["", " ", "   ", "\t"])
+    def test_search_tasks_rejects_blank_keyword(sample_tasks, keyword):  # REQ-07
+>       with pytest.raises(ValueError, match="cannot be empty"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+test_minitask.py:163: Failed
+__________________ test_search_tasks_rejects_blank_keyword[ ] __________________
+
+sample_tasks = ['Read', 'Practice', 'Review'], keyword = ' '
+
+    @pytest.mark.parametrize("keyword", ["", " ", "   ", "\t"])
+    def test_search_tasks_rejects_blank_keyword(sample_tasks, keyword):  # REQ-07
+>       with pytest.raises(ValueError, match="cannot be empty"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+test_minitask.py:163: Failed
+_________________ test_search_tasks_rejects_blank_keyword[   ] _________________
+
+sample_tasks = ['Read', 'Practice', 'Review'], keyword = '   '
+
+    @pytest.mark.parametrize("keyword", ["", " ", "   ", "\t"])
+    def test_search_tasks_rejects_blank_keyword(sample_tasks, keyword):  # REQ-07
+>       with pytest.raises(ValueError, match="cannot be empty"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+test_minitask.py:163: Failed
+_________________ test_search_tasks_rejects_blank_keyword[\t] __________________
+
+sample_tasks = ['Read', 'Practice', 'Review'], keyword = '\t'
+
+    @pytest.mark.parametrize("keyword", ["", " ", "   ", "\t"])
+    def test_search_tasks_rejects_blank_keyword(sample_tasks, keyword):  # REQ-07
+>       with pytest.raises(ValueError, match="cannot be empty"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+test_minitask.py:163: Failed
+=========================== short test summary info ============================
+FAILED test_minitask.py::test_search_tasks_ignores_outer_spaces_in_keyword - ...
+FAILED test_minitask.py::test_search_tasks_rejects_blank_keyword[] - Failed: ...
+FAILED test_minitask.py::test_search_tasks_rejects_blank_keyword[ ] - Failed:...
+FAILED test_minitask.py::test_search_tasks_rejects_blank_keyword[   ] - Faile...
+FAILED test_minitask.py::test_search_tasks_rejects_blank_keyword[\t] - Failed...
+5 failed, 30 passed in 0.04s
+

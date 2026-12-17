@@ -1,0 +1,78 @@
+$ git add minitask.py test_minitask.py 
+
+$ git commit -m Address\ review:\ trim\ and\ validate\ search\ keyword\,\ add\ tests 
+[feature/search-tasks f8e9a91] Address review: trim and validate search keyword, add tests
+ 2 files changed, 34 insertions(+), 2 deletions(-)
+
+$ git push 
+To <REMOTE>/minitask-maintenance.git
+   75f33a3..f8e9a91  feature/search-tasks -> feature/search-tasks
+
+# --- PR #1 approved. SIMULATED merge (on GitHub this is the 'Merge pull request' button) ---
+$ git switch main 
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git merge --no-ff feature/search-tasks -m Merge\ pull\ request\ #1\ from\ feature/search-tasks -m Closes\ #1 
+Merge made by the 'ort' strategy.
+ minitask.py      | 12 ++++++++++++
+ requirements.md  |  1 +
+ test_minitask.py | 34 +++++++++++++++++++++++++++++++++-
+ 3 files changed, 46 insertions(+), 1 deletion(-)
+
+$ python -m pytest -q 
+...................................                                      [100%]
+35 passed in 0.03s
+
+$ git push 
+To <REMOTE>/minitask-maintenance.git
+   1d3b10a..3e6696d  main -> main
+
+$ git push origin --delete feature/search-tasks 
+To <REMOTE>/minitask-maintenance.git
+ - [deleted]         feature/search-tasks
+
+$ git branch -d feature/search-tasks 
+Deleted branch feature/search-tasks (was f8e9a91).
+
+$ git status 
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+$ git log --oneline --graph --decorate --all 
+*   3e6696d (HEAD -> main, origin/main) Merge pull request #1 from feature/search-tasks
+|\  
+| * f8e9a91 Address review: trim and validate search keyword, add tests
+| * 75f33a3 Add search_tasks to find tasks by keyword
+|/  
+*   1d3b10a Merge branch 'chore/github-collaboration-files'
+|\  
+| * 14e435f Add issue templates, PR template and a test workflow
+|/  
+*   06d2bbc Merge branch 'test/regression-remove-missing'
+|\  
+| * 696a9ef Add regression tests for removing a missing task
+|/  
+*   833501a Merge branch 'test/edge-cases'
+|\  
+| * 68dcaca Add edge-case, parametrized and fixture tests with requirement IDs
+|/  
+*   19592e1 Merge branch 'test/pytest-basics'
+|\  
+| * 60fa94f Add PyTest tests for add, count and remove
+|/  
+*   8e24a6c Resolve task message merge conflict
+|\  
+| * ea54bf7 Use friendlier save message
+* | 6e42994 Use clearer add message
+|/  
+* a1696ab Print a confirmation message in the demo
+* 8e73720 Add count_tasks function
+* 8bec54e Add README with run instructions
+* 23a295b Add remove_task to delete a task by title
+* 029e65c Reject blank task titles
+* 81663b1 Ignore virtualenv and Python cache files
+* 55eec5e Create initial MiniTask program
+
