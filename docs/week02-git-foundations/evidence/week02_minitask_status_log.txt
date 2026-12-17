@@ -1,0 +1,8 @@
+$ git status 
+On branch main
+nothing to commit, working tree clean
+
+$ git log --oneline 
+81663b1 Ignore virtualenv and Python cache files
+55eec5e Create initial MiniTask program
+
