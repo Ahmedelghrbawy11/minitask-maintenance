@@ -1,0 +1,49 @@
+$ git status 
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   minitask.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git diff 
+diff --git a/minitask.py b/minitask.py
+index 4398b8f..612a8d9 100644
+--- a/minitask.py
++++ b/minitask.py
+@@ -5,7 +5,9 @@ Used throughout the Software Maintenance and Evolution course.
+ 
+ 
+ def add_task(tasks, title):
+-    tasks.append(title)
++    if not title.strip():
++        raise ValueError("Task title cannot be empty")
++    tasks.append(title.strip())
+     return tasks
+ 
+ 
+
+$ git add minitask.py 
+
+$ git diff --staged 
+diff --git a/minitask.py b/minitask.py
+index 4398b8f..612a8d9 100644
+--- a/minitask.py
++++ b/minitask.py
+@@ -5,7 +5,9 @@ Used throughout the Software Maintenance and Evolution course.
+ 
+ 
+ def add_task(tasks, title):
+-    tasks.append(title)
++    if not title.strip():
++        raise ValueError("Task title cannot be empty")
++    tasks.append(title.strip())
+     return tasks
+ 
+ 
+
+$ git commit -m Reject\ blank\ task\ titles 
+[main 029e65c] Reject blank task titles
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+

@@ -1,0 +1,59 @@
+# Demo 1: unstaged vs staged diff
+$ git diff 
+diff --git a/hello.py b/hello.py
+index 3c8d811..4a737a1 100644
+--- a/hello.py
++++ b/hello.py
+@@ -1 +1,2 @@
+ print("Hello, evolving software!")
++print("Second line")
+
+$ git add hello.py 
+
+(after git add, git diff is empty because nothing is unstaged:)
+$ git diff 
+
+$ git diff --staged 
+diff --git a/hello.py b/hello.py
+index 3c8d811..4a737a1 100644
+--- a/hello.py
++++ b/hello.py
+@@ -1 +1,2 @@
+ print("Hello, evolving software!")
++print("Second line")
+
+# Demo 2: unstage but keep the edit
+$ git restore --staged hello.py 
+
+$ git status --short 
+ M hello.py
+
+# Demo 3: discard an unstaged edit
+$ git restore hello.py 
+
+$ git status 
+On branch main
+nothing to commit, working tree clean
+
+$ cat hello.py 
+print("Hello, evolving software!")
+
+# Demo 4: revert = a NEW commit that undoes an earlier commit
+$ git log --oneline 
+38327b1 Change greeting by mistake
+d9be3c8 Update greeting
+9f51d9e Add hello program
+
+$ git revert --no-edit 38327b1 
+[main 6842a3c] Revert "Change greeting by mistake"
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git log --oneline 
+6842a3c Revert "Change greeting by mistake"
+38327b1 Change greeting by mistake
+d9be3c8 Update greeting
+9f51d9e Add hello program
+
+$ cat hello.py 
+print("Hello, evolving software!")
+

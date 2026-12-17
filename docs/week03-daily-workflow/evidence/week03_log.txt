@@ -1,0 +1,5 @@
+8bec54e Add README with run instructions
+23a295b Add remove_task to delete a task by title
+029e65c Reject blank task titles
+81663b1 Ignore virtualenv and Python cache files
+55eec5e Create initial MiniTask program
