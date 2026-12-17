@@ -1,0 +1,60 @@
+# STEP 3: the new tests FAIL because of the defect (useful failure, not a setup problem)
+$ python -m pytest -v 
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: MiniTask-bugdemo
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 26 items
+
+test_minitask.py::test_add_task_stores_title PASSED                      [  3%]
+test_minitask.py::test_count_tasks_returns_number_of_tasks PASSED        [  7%]
+test_minitask.py::test_remove_existing_task_returns_true PASSED          [ 11%]
+test_minitask.py::test_count_tasks_three_tasks PASSED                    [ 15%]
+test_minitask.py::test_add_task_trims_outer_spaces PASSED                [ 19%]
+test_minitask.py::test_add_task_normalizes_title[Read-Read] PASSED       [ 23%]
+test_minitask.py::test_add_task_normalizes_title[ Practice -Practice] PASSED [ 26%]
+test_minitask.py::test_add_task_normalizes_title[Submit project-Submit project] PASSED [ 30%]
+test_minitask.py::test_add_task_normalizes_title[Read  chapter 1-Read  chapter 1] PASSED [ 34%]
+test_minitask.py::test_add_task_normalizes_title[\tReview\n-Review] PASSED [ 38%]
+test_minitask.py::test_count_tasks_empty_list PASSED                     [ 42%]
+test_minitask.py::test_count_tasks_one_task PASSED                       [ 46%]
+test_minitask.py::test_count_tasks_counts_duplicate_titles PASSED        [ 50%]
+test_minitask.py::test_remove_task_with_duplicates_removes_only_first_match PASSED [ 53%]
+test_minitask.py::test_add_task_rejects_empty_title PASSED               [ 57%]
+test_minitask.py::test_add_task_rejects_spaces_only_title PASSED         [ 61%]
+test_minitask.py::test_add_task_rejects_any_blank_title[] PASSED         [ 65%]
+test_minitask.py::test_add_task_rejects_any_blank_title[ ] PASSED        [ 69%]
+test_minitask.py::test_add_task_rejects_any_blank_title[     ] PASSED    [ 73%]
+test_minitask.py::test_add_task_rejects_any_blank_title[\t] PASSED       [ 76%]
+test_minitask.py::test_add_task_rejects_any_blank_title[\n  ] PASSED     [ 80%]
+test_minitask.py::test_fixture_list_can_be_modified_safely PASSED        [ 84%]
+test_minitask.py::test_fixture_list_is_fresh_for_each_test PASSED        [ 88%]
+test_minitask.py::test_remove_missing_task_returns_false FAILED          [ 92%]
+test_minitask.py::test_remove_from_empty_list_returns_false FAILED       [ 96%]
+test_minitask.py::test_remove_existing_task_keeps_other_tasks PASSED     [100%]
+
+=================================== FAILURES ===================================
+____________________ test_remove_missing_task_returns_false ____________________
+
+    def test_remove_missing_task_returns_false():  # REQ-05  (the bug-report test)
+        tasks = ["Read"]
+        result = remove_task(tasks, "Practice")
+>       assert result is False
+E       assert True is False
+
+test_minitask.py:129: AssertionError
+__________________ test_remove_from_empty_list_returns_false ___________________
+
+    def test_remove_from_empty_list_returns_false():  # REQ-05
+        tasks = []
+>       assert remove_task(tasks, "Read") is False
+E       AssertionError: assert True is False
+E        +  where True = remove_task([], 'Read')
+
+test_minitask.py:135: AssertionError
+=========================== short test summary info ============================
+FAILED test_minitask.py::test_remove_missing_task_returns_false - assert True...
+FAILED test_minitask.py::test_remove_from_empty_list_returns_false - Assertio...
+========================= 2 failed, 24 passed in 0.04s =========================
+

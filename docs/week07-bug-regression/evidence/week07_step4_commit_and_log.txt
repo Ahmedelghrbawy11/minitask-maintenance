@@ -1,0 +1,30 @@
+$ git status 
+On branch fix/remove-missing-task
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   minitask.py
+	modified:   test_minitask.py
+
+
+$ git commit -m Return\ false\ when\ task\ is\ missing 
+[fix/remove-missing-task c9504f0] Return false when task is missing
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+
+$ git log --oneline 
+c9504f0 Return false when task is missing
+75e336e DEMO ONLY: introduce remove_task defect (copy of MiniTask)
+833501a Merge branch 'test/edge-cases'
+68dcaca Add edge-case, parametrized and fixture tests with requirement IDs
+19592e1 Merge branch 'test/pytest-basics'
+60fa94f Add PyTest tests for add, count and remove
+8e24a6c Resolve task message merge conflict
+6e42994 Use clearer add message
+ea54bf7 Use friendlier save message
+a1696ab Print a confirmation message in the demo
+8e73720 Add count_tasks function
+8bec54e Add README with run instructions
+23a295b Add remove_task to delete a task by title
+029e65c Reject blank task titles
+81663b1 Ignore virtualenv and Python cache files
+55eec5e Create initial MiniTask program
+
