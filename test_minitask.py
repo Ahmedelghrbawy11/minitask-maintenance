@@ -118,3 +118,25 @@ def test_fixture_list_can_be_modified_safely(sample_tasks):
 def test_fixture_list_is_fresh_for_each_test(sample_tasks):
     # Passes whether it runs before or after the test above: the list is rebuilt each time.
     assert count_tasks(sample_tasks) == 3
+
+
+# =====================================================================
+# WEEK 7 - REGRESSION TESTS: remove_task with a title that is not there
+# =====================================================================
+def test_remove_missing_task_returns_false():  # REQ-05  (the bug-report test)
+    tasks = ["Read"]
+    result = remove_task(tasks, "Practice")
+    assert result is False
+    assert tasks == ["Read"]
+
+
+def test_remove_from_empty_list_returns_false():  # REQ-05
+    tasks = []
+    assert remove_task(tasks, "Read") is False
+    assert tasks == []
+
+
+def test_remove_existing_task_keeps_other_tasks(sample_tasks):  # REQ-04
+    # Related existing behaviour: a fix for "missing" must not break "existing".
+    assert remove_task(sample_tasks, "Practice") is True
+    assert sample_tasks == ["Read", "Review"]
