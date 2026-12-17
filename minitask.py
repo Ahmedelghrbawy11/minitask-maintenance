@@ -5,7 +5,9 @@ Used throughout the Software Maintenance and Evolution course.
 
 
 def add_task(tasks, title):
-    tasks.append(title)
+    if not title.strip():
+        raise ValueError("Task title cannot be empty")
+    tasks.append(title.strip())
     return tasks
 
 
