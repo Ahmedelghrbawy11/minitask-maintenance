@@ -1,0 +1,62 @@
+# Two branches change the SAME line differently
+$ git switch -c feature/task-message 
+Switched to a new branch 'feature/task-message'
+
+$ git add minitask.py 
+
+$ git commit -m Use\ friendlier\ save\ message 
+[feature/task-message ea54bf7] Use friendlier save message
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch main 
+Switched to branch 'main'
+
+$ git add minitask.py 
+
+$ git commit -m Use\ clearer\ add\ message 
+[main 6e42994] Use clearer add message
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git log --oneline --graph --decorate --all 
+* ea54bf7 (feature/task-message) Use friendlier save message
+| * 6e42994 (HEAD -> main) Use clearer add message
+|/  
+* a1696ab Print a confirmation message in the demo
+* 8e73720 Add count_tasks function
+* 8bec54e Add README with run instructions
+* 23a295b Add remove_task to delete a task by title
+* 029e65c Reject blank task titles
+* 81663b1 Ignore virtualenv and Python cache files
+* 55eec5e Create initial MiniTask program
+
+# Merge -> conflict
+$ git merge feature/task-message 
+Auto-merging minitask.py
+CONFLICT (content): Merge conflict in minitask.py
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status 
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   minitask.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ sed -n "/__main__/,\$p" minitask.py   # file with conflict markers
+if __name__ == "__main__":
+    tasks = []
+    add_task(tasks, "Read chapter 1")
+<<<<<<< HEAD
+    message = "Task added"
+=======
+    message = "New task saved"
+>>>>>>> feature/task-message
+    print(message)
+    print(tasks)
+    print("Task count:", count_tasks(tasks))
+

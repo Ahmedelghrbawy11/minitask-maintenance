@@ -1,0 +1,49 @@
+# Resolution: keep 'Task added' (it mirrors the function name add_task)
+$ grep -n -E "^(<<<<<<<|=======|>>>>>>>)" minitask.py   # must print nothing
+(no conflict markers left)
+
+$ python3 -m py_compile minitask.py 
+
+$ python3 minitask.py 
+Task added
+['Read chapter 1']
+Task count: 1
+
+$ git status 
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   minitask.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git add minitask.py 
+
+$ git commit -m Resolve\ task\ message\ merge\ conflict 
+[main 8e24a6c] Resolve task message merge conflict
+
+$ git log --oneline --graph --decorate --all 
+*   8e24a6c (HEAD -> main) Resolve task message merge conflict
+|\  
+| * ea54bf7 (feature/task-message) Use friendlier save message
+* | 6e42994 Use clearer add message
+|/  
+* a1696ab Print a confirmation message in the demo
+* 8e73720 Add count_tasks function
+* 8bec54e Add README with run instructions
+* 23a295b Add remove_task to delete a task by title
+* 029e65c Reject blank task titles
+* 81663b1 Ignore virtualenv and Python cache files
+* 55eec5e Create initial MiniTask program
+
+$ git branch -d feature/task-message 
+Deleted branch feature/task-message (was ea54bf7).
+
+$ git status 
+On branch main
+nothing to commit, working tree clean
+
